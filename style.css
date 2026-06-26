@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.8px;
+  line-height: 1.8;
+
+  /* 底色改成中性炭灰色，彻底摆脱蓝色调 */
+  background-color: #222429;
+
+  /* 保留中世纪多层几何纹路，线条换成浅银灰，清晰可见 */
+  background-image: radial-gradient(
+      circle at center,
+      rgba(60, 65, 75, 0.5) 0%,
+      transparent 50%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 255, 255, 0.07) 50px,
+      rgba(255, 255, 255, 0.07) 52px
+    ),
+    repeating-linear-gradient(
+      60deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 255, 255, 0.05) 50px,
+      rgba(255, 255, 255, 0.05) 52px
+    ),
+    repeating-linear-gradient(
+      120deg,
+      transparent,
+      transparent 50px,
+      rgba(255, 255, 255, 0.05) 50px,
+      rgba(255, 255, 255, 0.05) 52px
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+
+  background-size: 100% 100%, 100px 86px, 100px 86px, 100px 86px, 24px 24px;
+
+  color: #e2e4e9;
+}
+
+.light-glow {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  /* 柔光改成银白色，适配灰色底色 */
+  background: rgba(220, 225, 240, 0.15);
+  pointer-events: none;
+  filter: blur(90px);
+  z-index: 0;
+}
+
+.sidebar-nav {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  z-index: 10;
+}
+
+.nav-item {
+  color: #b9bbc2;
+  text-decoration: none;
+  font-size: 15px;
+  border-left: 2px solid transparent;
+  padding-left: 12px;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  border-left: #c5c8d1 solid 2px;
+  transform: translateX(4px);
+}
+
+.content-wrap {
+  margin-left: 160px;
+  padding: 70px 50px;
+  position: relative;
+  z-index: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section-block {
+  margin-bottom: 90px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.7s ease;
+}
+
+.section-block.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-item {
+  padding: 45px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: 0.4s ease;
+}
+
+.card-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+.img-col img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+h2 {
+  font-weight: 600;
+  margin: 0 0 22px;
+}
